@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://emfbtd7ff852"]
+
+[ext_resource type="Script" uid="uid://c87ovydg646wf" path="res://script/player.gd" id="1_gkbpp"]
+[ext_resource type="Texture2D" uid="uid://nlfqpuctumq7" path="res://assets/character/player/idle.png" id="1_umruc"]
+[ext_resource type="Texture2D" uid="uid://8i34ch3rwua5" path="res://Assets/character/player/run.png" id="3_giet5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkbpp"]
+atlas = ExtResource("1_umruc")
+region = Rect2(0, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giet5"]
+atlas = ExtResource("1_umruc")
+region = Rect2(0, 34, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va33t"]
+atlas = ExtResource("3_giet5")
+region = Rect2(0, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt6op"]
+atlas = ExtResource("3_giet5")
+region = Rect2(34, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oal1k"]
+atlas = ExtResource("3_giet5")
+region = Rect2(0, 34, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o5vh"]
+atlas = ExtResource("3_giet5")
+region = Rect2(34, 34, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6b7ub"]
+atlas = ExtResource("3_giet5")
+region = Rect2(0, 68, 34, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_va33t"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_gkbpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_giet5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_va33t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mt6op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oal1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0o5vh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6b7ub")
+}],
+"loop": true,
+"name": &"run",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_umruc"]
+radius = 20.0
+height = 54.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gkbpp"]
+normal = Vector2(-0.01281946, -0.99991786)
+distance = -28.0
+
+[node name="Games" type="Node2D" unique_id=701245889]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1225076155]
+texture_filter = 1
+position = Vector2(84, 569)
+script = ExtResource("1_gkbpp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1859800509]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_va33t")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.93690187
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=513722137]
+shape = SubResource("CapsuleShape2D_umruc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=159627666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1209059869]
+position = Vector2(568, 589)
+shape = SubResource("WorldBoundaryShape2D_gkbpp")
