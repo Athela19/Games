@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c87ovydg646wf" path="res://script/player.gd" id="1_gkbpp"]
 [ext_resource type="Texture2D" uid="uid://nlfqpuctumq7" path="res://assets/character/player/idle.png" id="1_umruc"]
-[ext_resource type="Texture2D" uid="uid://8i34ch3rwua5" path="res://Assets/character/player/run.png" id="3_giet5"]
+[ext_resource type="Texture2D" uid="uid://8i34ch3rwua5" path="res://assets/character/player/run.png" id="3_giet5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkbpp"]
 atlas = ExtResource("1_umruc")
@@ -86,10 +86,14 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_va33t")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.93690187
+frame_progress = 0.3311225
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=513722137]
 shape = SubResource("CapsuleShape2D_umruc")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=15004817]
+visible = false
+offset = Vector2(300, -150)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=159627666]
 
